@@ -12,12 +12,12 @@ A lightweight command-line tool for analyzing log files efficiently using Python
 
 ## Architecture
 
-- `main.py` — Application entry point and orchestration.
-- `reader.py` — Buffered file reading.
-- `parser.py` — Log parsing and validation.
-- `analyzer.py` — Statistics and aggregation.
-- `reporter.py` — Report generation.
-- `tests/` — Automated tests.
+- `main.py` - Application entry point and orchestration.
+- `reader.py` - Buffered file reading.
+- `parser.py` - Log parsing and validation.
+- `analyzer.py` - Statistics and aggregation.
+- `reporter.py` - Report generation.
+- `tests/` - Automated tests.
 
 ## Technologies
 
