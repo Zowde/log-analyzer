@@ -1,28 +1,72 @@
 # Python Log Analyzer
 
-A lightweight command-line tool for analyzing log files efficiently using Python.
+A memory-efficient command-line tool for analyzing server log files using Python.
 
-## Project Goals
+## Features
 
-- Process large log files without loading the entire file into memory.
-- Count log entries by severity level.
-- Calculate severity distribution percentages.
-- Detect and report malformed log entries.
-- Generate a summary report in the terminal.
+- Line-by-line log processing using generators.
+- Timestamp and severity validation.
+- Detection and counting of malformed log entries.
+- Severity distribution and percentage calculations.
+- File error handling.
+- 13 automated unit and end-to-end tests.
 
 ## Architecture
 
-- `main.py` - Application entry point and orchestration.
-- `reader.py` - Buffered file reading.
-- `parser.py` - Log parsing and validation.
-- `analyzer.py` - Statistics and aggregation.
-- `reporter.py` - Report generation.
-- `tests/` - Automated tests.
+| Module | Responsibility |
+|---|---|
+| `reader.py` | Reads log files line by line |
+| `parser.py` | Validates and parses log entries |
+| `analyzer.py` | Calculates statistics |
+| `reporter.py` | Displays analysis results |
+| `main.py` | Coordinates the application |
 
-## Technologies
+## Requirements
 
-Python, Linux, Git, GitHub.
+- Python 3.10+
+- pytest (for development and testing)
+
+## Installation
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
+python main.py server.log
+```
+
+## Supported Log Format
+
+```text
+2026-12-15 10:00:15 ERROR Database connection failed
+```
+
+Supported severity levels: DEBUG, INFO, WARNING, ERROR, CRITICAL.
+
+## Testing
+
+```bash
+python -m pytest -v
+```
+
+## Complexity
+
+The application processes logs sequentially without loading the entire file into memory.
+
+- Time complexity: O(B), where B is the total input size in bytes.
+- Auxiliary space complexity: O(L), where L is the maximum line length.
+
+## Current Limitations
+
+- Supports a single log format.
+- Supports UTF-8 encoded files.
+- Generates reports in the terminal.
 
 ## Project Status
 
-Under development.
+Initial implementation completed. All 13 automated tests passed. Final code review pending.
