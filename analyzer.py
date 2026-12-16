@@ -29,6 +29,7 @@ def analyze_logs(lines: Iterable[str]) -> dict:
         "total": total,
         "valid": valid,
         "invalid": invalid,
+        "invalid_rate": invalid / total * 100 if total else 0.0,
         "counts": counts,
         "percentages": percentages
     }

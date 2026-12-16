@@ -1,3 +1,4 @@
+import pytest
 from analyzer import analyze_logs
 
 
@@ -13,6 +14,7 @@ def test_analyze_valid_logs():
     assert report["total"] == 3
     assert report["valid"] == 3
     assert report["invalid"] == 0
+    assert report["invalid_rate"] == 0.0
     assert report["counts"]["INFO"] == 2
     assert report["counts"]["ERROR"] == 1
 
@@ -23,6 +25,7 @@ def test_empty_logs():
     assert report["total"] == 0
     assert report["valid"] == 0
     assert report["invalid"] == 0
+    assert report["invalid_rate"] == 0.0
 
 
 def test_all_invalid_logs():
@@ -31,6 +34,7 @@ def test_all_invalid_logs():
     assert report["total"] == 2
     assert report["valid"] == 0
     assert report["invalid"] == 2
+    assert report["invalid_rate"] == 100.0
     assert report["percentages"]["ERROR"] == 0.0
 
 
@@ -45,3 +49,4 @@ def test_percentages():
 
     assert report["percentages"]["INFO"] == 50.0
     assert report["percentages"]["ERROR"] == 50.0
+    assert report["invalid_rate"] == pytest.approx(100 / 3)

@@ -4,6 +4,7 @@ def print_report(report: dict) -> None:
     print(f"Total lines:     {report['total']}")
     print(f"Valid entries:   {report['valid']}")
     print(f"Invalid entries: {report['invalid']}")
+    print(f"Invalid rate:    {report['invalid_rate']:.2f}%")
 
     print("\nSeverity distribution:\n")
 
