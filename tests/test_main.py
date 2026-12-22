@@ -29,4 +29,5 @@ def test_missing_file(tmp_path):
     )
 
     assert result.returncode == 1
-    assert "Error:" in result.stdout
+    assert result.stdout == ""
+    assert "Error:" in result.stderr

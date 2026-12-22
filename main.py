@@ -1,4 +1,5 @@
 import argparse
+import sys
 
 from reader import read_logs
 from analyzer import analyze_logs
@@ -18,7 +19,7 @@ def main() -> int:
         print_report(report)
 
     except (OSError, UnicodeError) as error:
-        print(f"Error: {error}")
+        print(f"Error: {error}", file=sys.stderr)
         return 1
 
     return 0
